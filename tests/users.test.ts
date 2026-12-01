@@ -26,4 +26,34 @@ describe("users function", () => {
 
     expect(() => createUser(newUser)).toThrow(ERROR_MESSAGES.emailError);
   });
+
+  it("should return a defined user", () => {
+    const newUser = createUser({
+      avatar: "somePic.jpeg",
+      email: "email@example.com",
+      name: "userOne",
+    });
+
+    expect(newUser).toBeDefined();
+  });
+
+  it("should include the expected email", () => {
+    const newUser = createUser({
+      avatar: "somePic.jpeg",
+      email: "email@example.com",
+      name: "userOne",
+    });
+
+    expect(newUser).toHaveProperty("email", "email@example.com");
+  });
+
+  it("should return the email as a string", () => {
+    const newUser = createUser({
+      avatar: "somePic.jpeg",
+      email: "email@example.com",
+      name: "userOne",
+    });
+
+    expect(newUser.email).toBeTypeOf("string");
+  });
 });
